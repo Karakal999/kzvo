@@ -32,7 +32,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSuccess, onSwitchT
     setIsLoading(true);
 
     try {
-      await signUp(data.email, data.password, data.displayName);
+      await signUp(data.email, data.password, data.firstName, data.lastName, data.role);
       onSuccess?.();
     } catch (err: any) {
       setError(err.message || t('auth.errors.registerFailed'));
@@ -55,31 +55,81 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onSuccess, onSwitchT
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          {/* Display Name field */}
+          {/* First Name field */}
           <div>
-            <label htmlFor="displayName" className="block text-sm font-medium text-gray-700 mb-1">
-              {t('auth.fields.displayName')}
+            <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
+              {t('auth.fields.firstName')}
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <User className="h-5 w-5 text-gray-400" />
               </div>
               <input
-                {...register('displayName', {
-                  required: t('auth.validation.displayNameRequired'),
+                {...register('firstName', {
+                  required: t('auth.validation.firstNameRequired'),
                   minLength: {
                     value: 2,
-                    message: t('auth.validation.displayNameTooShort'),
+                    message: t('auth.validation.firstNameTooShort'),
                   },
                 })}
                 type="text"
-                id="displayName"
+                id="firstName"
                 className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder={t('auth.placeholders.displayName')}
+                placeholder={t('auth.placeholders.firstName')}
               />
             </div>
-            {errors.displayName && (
-              <p className="mt-1 text-sm text-red-600">{errors.displayName.message}</p>
+            {errors.firstName && (
+              <p className="mt-1 text-sm text-red-600">{errors.firstName.message}</p>
+            )}
+          </div>
+
+          {/* Last Name field */}
+          <div>
+            <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
+              {t('auth.fields.lastName')}
+            </label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <User className="h-5 w-5 text-gray-400" />
+              </div>
+              <input
+                {...register('lastName', {
+                  required: t('auth.validation.lastNameRequired'),
+                  minLength: {
+                    value: 2,
+                    message: t('auth.validation.lastNameTooShort'),
+                  },
+                })}
+                type="text"
+                id="lastName"
+                className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder={t('auth.placeholders.lastName')}
+              />
+            </div>
+            {errors.lastName && (
+              <p className="mt-1 text-sm text-red-600">{errors.lastName.message}</p>
+            )}
+          </div>
+
+          {/* Role selection field */}
+          <div>
+            <label htmlFor="role" className="block text-sm font-medium text-gray-700 mb-1">
+              {t('auth.fields.role')}
+            </label>
+            <select
+              {...register('role', {
+                required: t('auth.validation.roleRequired'),
+              })}
+              id="role"
+              className="block w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="">{t('auth.placeholders.selectRole')}</option>
+              <option value="student">{t('auth.roles.student')}</option>
+              <option value="teacher">{t('auth.roles.teacher')}</option>
+              <option value="applicant">{t('auth.roles.applicant')}</option>
+            </select>
+            {errors.role && (
+              <p className="mt-1 text-sm text-red-600">{errors.role.message}</p>
             )}
           </div>
 

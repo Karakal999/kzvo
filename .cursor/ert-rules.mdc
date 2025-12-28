@@ -1,0 +1,96 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# ert-rules.mdc
+
+# Instructions
+1. Always use codebase_search first to find existing core files
+2. Always check existing system files purposes before creating new ones with similar functionality
+3. Always check existing components before creating new functionality
+4. Always check existing documentation before implementing a feature
+5. Always ask me to create documentation if the change looks like new functionality
+6. Always before creating a new UI component, check the UI/components folder first
+
+## General Rules
+- Use React 18.3 with TypeScript 5.6
+- Use Vite 6.0 as the build tool
+- Use React Router 7.1 for routing
+- Use Firebase 12.7 (Authentication + Firestore) for backend
+- Use Tailwind CSS 3.4 for styling
+- Use Lucide React for icons
+- All dependencies must be installed via npm
+- Use only `npm run dev`, `build`, `preview`, `test`
+- Do not modify files inside `node_modules` or `dist`
+
+## Structure
+- `src/components/` — reusable UI components (atomic design)
+- `src/pages/` — route-level components
+- `src/layouts/` — shared layouts (header, footer, shell)
+- `src/stores/` — global state (if needed)
+- `src/services/` — Firebase logic (auth, firestore)
+- `src/hooks/` — custom React hooks
+- `src/utils/` — helper functions (date-fns, etc.)
+- `src/types/` — shared TypeScript types
+- `src/i18n/` — i18next configuration and locales
+
+## State & Data
+- Prefer local state with React hooks
+- Use Firebase as the single source of truth for persisted data
+- Do not mix Firebase logic directly inside UI components
+- Use service abstraction for Firestore and Auth
+
+## Forms & Validation
+- Use React Hook Form 7.69 for all forms
+- Use Zod 4.2 for schema validation
+- Always type form data via Zod inference
+- Do not use uncontrolled inputs
+
+## Internationalization
+- Use i18next 25.7 + react-i18next 16.5
+- Do not hardcode user-facing strings
+- All text must be wrapped with `t()`
+- Translation keys must be descriptive and nested
+
+## Styling Rules
+- Use Tailwind CSS utility classes only
+- Do not write custom CSS unless absolutely necessary
+- Follow consistent spacing and typography scale
+- Icons must come from Lucide React only
+
+## Best Practices
+- Use functional components only
+- Keep components small and single-responsibility
+- Do not mix business logic and UI
+- Use `React.Suspense` and `lazy()` for async components
+- Use WebP images with lazy loading
+- Use English for all code, comments, and documentation
+
+## SEO
+- Use react-helmet-async 2.0 for meta tags
+- Ensure every page has unique title and description
+- Support custom sitemap generation
+
+## Testing
+- Unit tests: Vitest 4.0
+- Component tests: Testing Library
+- E2E tests: Cypress 15.8
+- Tests must be deterministic and isolated
+- Do not mock Firebase excessively — prefer test helpers
+
+## Performance & Accessibility
+- Follow WCAG 2.1 accessibility guidelines
+- Optimize for Web Vitals (LCP, CLS, INP)
+- Use memoization (`useMemo`, `useCallback`) when needed
+- Avoid unnecessary re-renders
+
+## Documentation
+- Document all new or changed functionality in `~/docs/**/*`
+- Update documentation when behavior changes
+
+## Scripts
+- dev: start dev server
+- build: production build
+- preview: preview production build
+- test: run unit tests
