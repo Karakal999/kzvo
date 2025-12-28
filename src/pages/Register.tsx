@@ -13,14 +13,26 @@ const Register: React.FC = () => {
   useEffect(() => {
     if (user) {
       const from = (location.state as any)?.from?.pathname || '/';
-      navigate(from, { replace: true });
+      
+      // Don't redirect to admin or other protected pages after registration
+      if (from === '/admin' || from.startsWith('/admin')) {
+        navigate('/uk', { replace: true });
+      } else {
+        navigate(from, { replace: true });
+      }
     }
   }, [user, navigate, location]);
 
   const handleSuccess = () => {
     // Get the page they were trying to access, or redirect to home
     const from = (location.state as any)?.from?.pathname || '/';
-    navigate(from, { replace: true });
+    
+    // Don't redirect to admin or other protected pages after registration
+    if (from === '/admin' || from === '/profile' || from.startsWith('/admin')) {
+      navigate('/uk', { replace: true });
+    } else {
+      navigate(from, { replace: true });
+    }
   };
 
   const handleSwitchToLogin = () => {

@@ -1,0 +1,26 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules
+// ВАЖЛИВО: Це спрощена версія для розробки
+// Для продакшену використовуйте правила з STORAGE_SETUP.md
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Documents folder - authenticated users can upload
+    match /documents/{fileName} {
+      // Allow read for everyone (public access)
+      allow read: if true;
+      
+      // Allow write for authenticated users (спрощено для розробки)
+      // В продакшені додайте перевірку ролей через Custom Claims
+      allow write: if request.auth != null && 
+        request.resource.size < 10 * 1024 * 1024;
+    }
+    
+    // Default: deny all access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

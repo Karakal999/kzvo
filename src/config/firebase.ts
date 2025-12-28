@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 
 /**
  * Firebase Configuration
@@ -12,6 +13,7 @@ import { getFirestore } from 'firebase/firestore';
  * 4. Скопіюйте конфігурацію та вставте нижче
  * 5. Увімкніть Authentication > Sign-in method > Email/Password
  * 6. Увімкніть Firestore Database
+ * 7. Увімкніть Firebase Storage
  */
 
 const firebaseConfig = {
@@ -31,6 +33,9 @@ export const auth = getAuth(app);
 
 // Initialize Cloud Firestore and get a reference to the service
 export const db = getFirestore(app);
+
+// Initialize Firebase Storage and get a reference to the service
+export const storage = getStorage(app);
 
 export default app;
 

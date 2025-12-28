@@ -42,6 +42,8 @@ const Profile: React.FC = () => {
         return 'bg-blue-100 text-blue-800';
       case 'student':
         return 'bg-green-100 text-green-800';
+      case 'applicant':
+        return 'bg-orange-100 text-orange-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -55,6 +57,8 @@ const Profile: React.FC = () => {
         return t('auth.profile.teacher');
       case 'student':
         return t('auth.profile.student');
+      case 'applicant':
+        return t('auth.profile.applicant');
       default:
         return userProfile.role;
     }
